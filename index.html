@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThermoRoute | Predictive Cold-Chain Spoilage Prevention</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ThermoRoute</h1>
+      <p>Predictive Cold-Chain Spoilage Prevention & Dynamic Rerouting</p>
+    </div>
+    <div class="controls">
+      <button id="simulateFaultBtn" class="btn-danger">Simulate Cooling Failure</button>
+      <button id="resetBtn" class="btn-secondary">Reset Telemetry</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- KPI Cards -->
+    <section class="kpis">
+      <div class="card">
+        <span>Active Shipment</span>
+        <h2>TRK-409 (Vaccines & Biologics)</h2>
+        <small>Target Range: 2.0°C – 8.0°C</small>
+      </div>
+      <div class="card">
+        <span>Live Cargo Temp</span>
+        <h2 id="tempValue">4.2°C</h2>
+        <small id="statusBadge" class="badge-ok">OPTIMAL</small>
+      </div>
+      <div class="card">
+        <span>Predicted Shelf Life</span>
+        <h2 id="shelfLife">46.5 hrs</h2>
+        <small>Arrhenius Decay Model</small>
+      </div>
+      <div class="card">
+        <span>Routing Status</span>
+        <h2 id="routeStatus">On Primary Route</h2>
+        <small id="destinationText">Dest: Central Pharma Hub</small>
+      </div>
+    </section>
+
+    <!-- Alert Banner -->
+    <div id="alertBox" class="alert hidden">
+      <div>
+        <strong>CRITICAL THERMAL DRIFT DETECTED:</strong> Cargo temperature rising rapidly. Spoilage predicted in less than 2 hours!
+      </div>
+      <button id="rerouteBtn" class="btn-action">Auto-Reroute to Nearest Cold Storage</button>
+    </div>
+
+    <!-- Map & Chart Grid -->
+    <section class="grid-2">
+      <div class="panel">
+        <h3>Live Telemetry & Dynamic Rerouting Map</h3>
+        <div id="map"></div>
+      </div>
+      <div class="panel">
+        <h3>Real-Time Temperature & Decay Forecast</h3>
+        <canvas id="tempChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
